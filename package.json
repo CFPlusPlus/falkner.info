@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
-    "@tabler/icons": "3.51.0",
+    "@tabler/icons": "3.55.0",
     "astro": "^7.0.0"
   },
   "devDependencies": {
