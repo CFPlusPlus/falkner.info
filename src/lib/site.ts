@@ -112,6 +112,13 @@ export const projects: Project[] = [
     href: "#pc-builds",
     meta: "Bilder",
   },
+  {
+    title: "Minecraft Gilde",
+    summary:
+      "Von 2024 bis 2026 habe ich unseren Minecraft-Server mit viel Herzblut geführt. An manchen Abenden war ich mit der Community im Spiel, an anderen habe ich hinter den Kulissen getüftelt – etwa beim Wechsel auf die Serversoftware Folia.",
+    tags: ["Minecraft", "Community", "Folia"],
+    meta: "Abgeschlossen",
+  },
 ];
 
 export type GalleryImage = {
