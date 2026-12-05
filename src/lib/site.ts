@@ -21,9 +21,6 @@ export const site = {
     "Persönliche Seite von Christian Falkner mit Projekten, Links und Einblicken in Technik, Gaming, Community und Dinge, die gerade wichtig sind.",
   author: "Christian Falkner",
   email: "webmaster@falkner.info",
-  minecraft: {
-    serverAddress: "minecraft-gilde.de",
-  },
 } as const;
 
 export type SocialLink = {
@@ -32,7 +29,6 @@ export type SocialLink = {
 };
 
 export const socialLinks: readonly SocialLink[] = [
-  { label: "Discord", href: "https://discord.minecraft-gilde.de/" },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/christian-falkner-60a45537b/",
@@ -46,7 +42,7 @@ export const socialLinks: readonly SocialLink[] = [
 ];
 
 // SEO-clean: Für JSON-LD "sameAs" bitte nur echte, öffentliche Profil-URLs verwenden.
-// Discord-Invites, Xbox/Steam-Profile oder Tracking-Links sind für "sameAs" meist eher Rauschen.
+// Xbox/Steam-Profile oder Tracking-Links sind für "sameAs" meist eher Rauschen.
 // Hier halten wir es bewusst minimal (GitHub + LinkedIn).
 const SAME_AS_ALLOWLIST = [
   "github.com",
@@ -92,12 +88,12 @@ export type Project = {
 };
 
 export const spotlightProject: Project = {
-  title: "Minecraft Gilde",
+  title: "Gaming Gilde",
   summary:
-    "Ein entspannter deutscher Vanilla-SMP-Server ohne Whitelist und mein persönliches Herzensprojekt. Für mich ist die Gilde vor allem ein Ort, an dem Technik, Inhalte und Community-Alltag zusammenpassen müssen. Vieles entsteht Schritt für Schritt, aber genau das macht den Reiz daran aus.",
-  tags: ["Vanilla SMP", "Community", "minecraft-gilde.de"],
-  href: "https://minecraft-gilde.de",
-  meta: "Herzensprojekt",
+    "Kennengelernt haben wir uns beim Spielen. Inzwischen sind wir ein Freundeskreis. Was ich an unseren Abenden mag, sind die Gespräche zwischen zwei Runden und die Momente, in denen wir vor lauter Lachen kaum zum Weiterspielen kommen.",
+  tags: ["Community", "Gaming"],
+  href: "https://www.gaming-gilde.org",
+  meta: "Freunde & Community",
 };
 
 export const projects: Project[] = [
@@ -107,14 +103,6 @@ export const projects: Project[] = [
       "Genau diese Seite hier. Ich halte sie bewusst schlank und persönlich: als Startpunkt für Links, Projekte und ein bisschen Kontext zu den Dingen, die mich gerade begleiten.",
     tags: ["Personal", "Astro", "Tailwind"],
     meta: "Du bist hier",
-  },
-  {
-    title: "GAMING GILDE",
-    summary:
-      "Aus einer Online-Community wurde mit der Zeit ein Freundeskreis. Die Seite steht für gemeinsame Abende, viel Humor, Gespräche nebenbei und dafür, dass aus Spielen manchmal mehr entsteht als nur eine Runde am Bildschirm.",
-    tags: ["Community", "Gaming"],
-    href: "https://www.gaming-gilde.org",
-    meta: "Freunde & Community",
   },
   {
     title: "PC Builds – Galerie",
@@ -206,13 +194,6 @@ export type InterestCard = {
 };
 
 export const interests: InterestCard[] = [
-  {
-    title: "Minecraft & Community",
-    summary:
-      "Mich interessiert, wie aus einem Server eine angenehme Gemeinschaft wird: klare Regeln, verlässliche Technik, ein guter Ton miteinander und gelegentlich Ideen, die wieder etwas Bewegung in den Alltag bringen.",
-    chips: ["Vanilla SMP", "Server & Website", "Herzensprojekt"],
-    icon: "pickaxe",
-  },
   {
     title: "Computer",
     summary:

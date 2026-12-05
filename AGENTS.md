@@ -15,7 +15,7 @@ Leitfaden fuer KI-Agenten in diesem Repository.
 - Styling: Tailwind CSS
 - Relevante Bereiche:
 - `src/pages/` fuer Seiten (z. B. `404.astro`)
-- `src/scripts/` fuer Browser-Logik (z. B. `client.ts`, `backButton.ts`, `minecraftStatus.ts`)
+- `src/scripts/` fuer Browser-Logik (z. B. `client.ts`, `backButton.ts`)
 - `public/` fuer statische Dateien und Server-Konfig (z. B. `.htaccess`)
 
 ## Arbeitsregeln

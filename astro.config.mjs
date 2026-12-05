@@ -28,7 +28,7 @@ export default defineConfig({
         "object-src 'none'",
         "img-src 'self' data: blob:",
         "font-src 'self' data:",
-        "connect-src 'self' https://api.mcsrvstat.us",
+        "connect-src 'self'",
       ],
     },
   },

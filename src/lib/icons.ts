@@ -10,7 +10,6 @@ export function iconForLabel(label: string): string {
   const l = (label || "").toLowerCase();
 
   // Externe Profile
-  if (l.includes("discord")) return "discord";
   if (l.includes("linkedin")) return "linkedin";
   if (l.includes("github")) return "github";
   if (l.includes("steam")) return "steam";

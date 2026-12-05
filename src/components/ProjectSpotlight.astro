@@ -2,12 +2,11 @@
 import Button from "./Button.astro";
 import Card from "./Card.astro";
 import Chip from "./Chip.astro";
-import MinecraftServerStatus from "./MinecraftServerStatus.astro";
 import type { Project } from "../lib/site";
 
-type Props = { project: Project; serverAddress?: string };
+type Props = { project: Project };
 
-const { project, serverAddress } = Astro.props as Props;
+const { project } = Astro.props as Props;
 ---
 
 <Card as="article" variant="panel" class="relative overflow-hidden">
@@ -42,19 +41,6 @@ const { project, serverAddress } = Astro.props as Props;
             <div class="meta">Status</div>
             <div class="mt-1 text-text">Aktiv</div>
           </div>
-
-          {serverAddress ? (
-            <div class="pt-2">
-              <div class="meta">Server</div>
-              <div class="mt-1 text-text break-words">{serverAddress}</div>
-              <div class="mt-3">
-                <MinecraftServerStatus
-                  address={serverAddress}
-                  label="Spieler online"
-                />
-              </div>
-            </div>
-          ) : null}
         </div>
 
         {project.href ? (
@@ -65,7 +51,7 @@ const { project, serverAddress } = Astro.props as Props;
               rel="noopener noreferrer"
               variant="secondary"
             >
-              Zur Website
+              Zur {project.title}
               <span aria-hidden="true">→</span>
             </Button>
           </div>
