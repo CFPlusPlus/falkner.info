@@ -86,10 +86,12 @@ export type Project = {
   href?: string;
   discordHref?: string;
   meta?: string;
+  accent?: "gaming-gilde";
 };
 
 export const spotlightProject: Project = {
   title: "Gaming Gilde",
+  accent: "gaming-gilde",
   summary:
     "Kennengelernt haben wir uns beim Spielen. Inzwischen sind wir ein Freundeskreis. Was ich an unseren Abenden mag, sind die Gespräche zwischen zwei Runden und die Momente, in denen wir vor lauter Lachen kaum zum Weiterspielen kommen.",
   tags: ["Community", "Gaming"],

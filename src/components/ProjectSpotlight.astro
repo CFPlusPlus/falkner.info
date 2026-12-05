@@ -7,12 +7,25 @@ import type { Project } from "../lib/site";
 type Props = { project: Project };
 
 const { project } = Astro.props as Props;
+const guildAccent = project.accent === "gaming-gilde";
 ---
 
 <Card as="article" variant="panel" class="relative overflow-hidden">
-  <!-- Dezente Gradient-Linie oben -->
-  <div class="absolute inset-x-0 top-0 h-px bg-accent/50"></div>
-  <div class="p-6 sm:p-8">
+  <div
+    aria-hidden="true"
+    class:list={[
+      "pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-3xl",
+      guildAccent ? "bg-[#00F5FF]/[0.07]" : "bg-accent/10",
+    ]}
+  ></div>
+  <div
+    aria-hidden="true"
+    class:list={[
+      "absolute inset-x-0 top-0 h-px",
+      guildAccent ? "bg-linear-to-r from-[#FF2D95] to-[#00F5FF] opacity-75" : "bg-accent/50",
+    ]}
+  ></div>
+  <div class="relative p-6 sm:p-8">
     <div class="grid gap-8 sm:grid-cols-[1.4fr_0.6fr]">
       <div>
         <div class="meta">Aktuell</div>
@@ -66,10 +79,4 @@ const { project } = Astro.props as Props;
       </div>
     </div>
   </div>
-
-  <!-- Hintergrund-Blob innerhalb des Panels -->
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
-  ></div>
 </Card>
