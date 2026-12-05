@@ -21,7 +21,9 @@ const guildAccent = project.accent === "gaming-gilde";
     aria-hidden="true"
     class:list={[
       "absolute inset-x-0 top-0 h-px",
-      guildAccent ? "bg-linear-to-r from-[#FF2D95] to-[#00F5FF] opacity-75" : "bg-accent/50",
+      guildAccent
+        ? "bg-linear-to-r from-[#FF2D95] to-[#00F5FF] opacity-75"
+        : "bg-accent/50",
     ]}
   ></div>
   <div class="relative p-6 sm:p-8">
