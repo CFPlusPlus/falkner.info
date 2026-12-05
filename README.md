@@ -36,8 +36,7 @@ npm test              # Nach npm run build: Artefakt- und Browsertests
 Die Tests prüfen den fertigen `dist/`-Build. Ihr lokaler Server übernimmt den
 erzeugten CSP-Header aus `dist/_headers` und liefert unbekannte Pfade mit HTTP 404
 aus. Geprüft werden alle Seiten bei 320 und 1440 Pixeln, Menü und Lightbox per
-Tastatur, Fokus/Scrollsperre, 404-Pfade, Logo-Auflösungen, Animation und simulierte
-Minecraft-Antworten einschließlich Timeout und Polling. `npm run preview` setzt
+Tastatur, Fokus/Scrollsperre, 404-Pfade, Logo-Auflösungen und Animation. `npm run preview` setzt
 den Cloudflare-Header nicht; für eine manuelle Prüfung mit CSP kann nach dem Build
 `node tests/serve-build.mjs` gestartet werden.
 
@@ -88,20 +87,6 @@ Das Navbar-Logo liegt separat in `public/images/navbar-logo-{28,56,84}.webp` fü
 28 CSS-Pixel bei 1×, 2× und 3× Pixeldichte. Die Varianten wurden aus dem vorhandenen
 192-Pixel-Favicon mit sharp (WebP, Qualität 85) verkleinert; die Manifest- und
 Favicon-Dateien bleiben eigenständig.
-
-### Minecraft-Server-Status (Spieler online)
-
-Die Anzeige holt sich den Status clientseitig über **mcsrvstat.us**.
-Sie fragt bei Sichtbarkeit und anschließend alle fünf Minuten ab. Dabei werden die HTTP-Cachevorgaben der API berücksichtigt.
-Anfragen werden nach zehn Sekunden abgebrochen; bei ausgeblendetem Tab oder nicht sichtbarer Anzeige pausieren die Abfragen.
-Die Server‑Adresse wird aktuell hier gesetzt:
-
-- `src/lib/site.ts` → `site.minecraft.serverAddress` (ggf. mit Port `:25565`)
-- Weitergabe an die Section erfolgt in `src/pages/index.astro`
-
-Komponente:
-
-- `src/components/MinecraftServerStatus.astro`
 
 ## Projektstruktur
 

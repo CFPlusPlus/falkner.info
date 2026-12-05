@@ -28,11 +28,7 @@ import { navLinks } from "../lib/navigation";
   <main id="main" tabindex="-1">
     <HeroSection socialLinks={socialLinks} />
     <AboutSection />
-    <ProjectsSection
-      spotlightProject={spotlightProject}
-      projects={projects}
-      serverAddress={site.minecraft.serverAddress}
-    />
+    <ProjectsSection spotlightProject={spotlightProject} projects={projects} />
     <InterestsSection interests={interests} />
     <GallerySection pcBuildPhotos={pcBuildPhotos} hikePhotos={hikePhotos} />
     <ContactSection site={site} socialLinks={socialLinks} />

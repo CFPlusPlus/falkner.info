@@ -16,9 +16,6 @@ test.beforeEach(async ({ page }) => {
       console.error(`CSP: ${event.violatedDirective} ${event.blockedURI}`);
     });
   });
-  await page.route("https://api.mcsrvstat.us/**", (route) =>
-    route.fulfill({ json: { online: false } }),
-  );
 });
 
 test.afterEach(async ({ page }) => {
@@ -309,79 +306,3 @@ for (const scale of [1, 2, 3]) {
     await context.close();
   });
 }
-
-for (const [name, data, expectedValue, expectedText] of [
-  [
-    "online",
-    { online: true, players: { online: 3, max: 20 } },
-    "3/20",
-    "online",
-  ],
-  ["offline", { online: false }, "0", "offline"],
-  ["unbekannt", {}, "-", "nicht verfuegbar"],
-  ["HTTP-Fehler", null, "-", "nicht verfuegbar"],
-] as const) {
-  test(`Minecraft: ${name}, Abfrage erst bei Sichtbarkeit`, async ({
-    page,
-  }) => {
-    let requests = 0;
-    await page.route("https://api.mcsrvstat.us/**", (route) => {
-      requests++;
-      return data === null
-        ? route.fulfill({ status: 503, body: "unavailable" })
-        : route.fulfill({ json: data });
-    });
-    await page.goto("/");
-    expect(requests).toBe(0);
-    await page.locator("[data-mc-status]").scrollIntoViewIfNeeded();
-    await expect(page.locator("[data-mc-value]")).toHaveText(expectedValue);
-    await expect(page.locator("[data-mc-text]")).toHaveText(expectedText);
-    expect(requests).toBe(1);
-  });
-}
-
-test("Minecraft: Timeout sowie Polling nur bei sichtbarem Status", async ({
-  page,
-}) => {
-  let requests = 0;
-  await page.clock.install();
-  await page.route("https://api.mcsrvstat.us/**", (route) => {
-    requests++;
-    if (requests === 1)
-      return new Promise<void>((resolve) =>
-        route
-          .request()
-          .response()
-          .then(() => resolve()),
-      );
-    return route.fulfill({
-      json: { online: true, players: { online: 2, max: 10 } },
-    });
-  });
-  await page.goto("/");
-  await page.locator("[data-mc-status]").scrollIntoViewIfNeeded();
-  await expect.poll(() => requests).toBe(1);
-  await page.clock.fastForward(10_001);
-  await expect(page.locator("[data-mc-text]")).toHaveText("nicht verfuegbar");
-  await page.clock.fastForward(300_000);
-  await expect(page.locator("[data-mc-value]")).toHaveText("2/10");
-  await page.locator("#top").scrollIntoViewIfNeeded();
-  // Vor dem Zeitsprung die asynchrone Sichtbarkeitsmeldung abwarten.
-  await page.locator("[data-mc-status]").evaluate(
-    (root) =>
-      new Promise<void>((resolve) => {
-        const observer = new IntersectionObserver(([entry]) => {
-          if (!entry.isIntersecting) {
-            observer.disconnect();
-            resolve();
-          }
-        });
-        observer.observe(root);
-      }),
-  );
-  const pausedRequests = requests;
-  await page.clock.fastForward(600_000);
-  expect(requests).toBe(pausedRequests);
-  await page.locator("[data-mc-status]").scrollIntoViewIfNeeded();
-  await expect.poll(() => requests).toBe(pausedRequests + 1);
-});

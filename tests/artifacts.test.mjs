@@ -20,7 +20,7 @@ test("CSP gilt global, erlaubt alle Inline-Hashes und bleibt im Cloudflare-Limit
   assert.deepEqual(directives.get("default-src"), ["'self'"]);
   assert.deepEqual(directives.get("frame-ancestors"), ["'none'"]);
   assert.deepEqual(directives.get("object-src"), ["'none'"]);
-  assert.ok(directives.get("connect-src").includes("https://api.mcsrvstat.us"));
+  assert.deepEqual(directives.get("connect-src"), ["'self'"]);
   for (const unsafe of ["'unsafe-inline'", "'unsafe-eval'", "*"]) {
     assert.ok(!directives.get("script-src").includes(unsafe));
   }

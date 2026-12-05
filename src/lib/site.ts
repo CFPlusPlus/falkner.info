@@ -21,9 +21,6 @@ export const site = {
     "Persönliche Seite von Christian Falkner mit Projekten, Links und Einblicken in Technik, Gaming, Community und Dinge, die gerade wichtig sind.",
   author: "Christian Falkner",
   email: "webmaster@falkner.info",
-  minecraft: {
-    serverAddress: "minecraft-gilde.de",
-  },
 } as const;
 
 export type SocialLink = {
@@ -32,7 +29,6 @@ export type SocialLink = {
 };
 
 export const socialLinks: readonly SocialLink[] = [
-  { label: "Discord", href: "https://discord.minecraft-gilde.de/" },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/christian-falkner-60a45537b/",
@@ -46,7 +42,7 @@ export const socialLinks: readonly SocialLink[] = [
 ];
 
 // SEO-clean: Für JSON-LD "sameAs" bitte nur echte, öffentliche Profil-URLs verwenden.
-// Discord-Invites, Xbox/Steam-Profile oder Tracking-Links sind für "sameAs" meist eher Rauschen.
+// Xbox/Steam-Profile oder Tracking-Links sind für "sameAs" meist eher Rauschen.
 // Hier halten wir es bewusst minimal (GitHub + LinkedIn).
 const SAME_AS_ALLOWLIST = [
   "github.com",
@@ -88,16 +84,19 @@ export type Project = {
   summary: string;
   tags: string[];
   href?: string;
+  discordHref?: string;
   meta?: string;
+  accent?: "gaming-gilde";
 };
 
 export const spotlightProject: Project = {
-  title: "Minecraft Gilde",
+  title: "Gaming Gilde",
+  accent: "gaming-gilde",
   summary:
-    "Ein entspannter deutscher Vanilla-SMP-Server ohne Whitelist und mein persönliches Herzensprojekt. Für mich ist die Gilde vor allem ein Ort, an dem Technik, Inhalte und Community-Alltag zusammenpassen müssen. Vieles entsteht Schritt für Schritt, aber genau das macht den Reiz daran aus.",
-  tags: ["Vanilla SMP", "Community", "minecraft-gilde.de"],
-  href: "https://minecraft-gilde.de",
-  meta: "Herzensprojekt",
+    "Während der Pandemie gehörten unsere Runden Age of Empires II für mich einfach dazu. Die Leute, mit denen ich damals abends gespielt habe, sind heute meine Freunde. Einmal haben wir sogar einen ganzen Kinosaal gemietet, um zusammen Xbox zu spielen. 2026 haben wir mit der Minecraft Gilde die heutige Gaming Gilde gegründet. Wenn du uns kennenlernen magst, sag gern im Discord Hallo.",
+  tags: ["Community", "Gaming"],
+  href: "https://www.gaming-gilde.org",
+  discordHref: "https://discord.gaming-gilde.org/",
 };
 
 export const projects: Project[] = [
@@ -109,20 +108,19 @@ export const projects: Project[] = [
     meta: "Du bist hier",
   },
   {
-    title: "GAMING GILDE",
-    summary:
-      "Aus einer Online-Community wurde mit der Zeit ein Freundeskreis. Die Seite steht für gemeinsame Abende, viel Humor, Gespräche nebenbei und dafür, dass aus Spielen manchmal mehr entsteht als nur eine Runde am Bildschirm.",
-    tags: ["Community", "Gaming"],
-    href: "https://www.gaming-gilde.org",
-    meta: "Freunde & Community",
-  },
-  {
     title: "PC Builds – Galerie",
     summary:
       "Eine kleine Sammlung von Systemen, an denen ich gebaut oder getüftelt habe. Von großen Towern bis zu Custom-Wasserkühlungen ist einiges dabei.",
     tags: ["Hardware", "Galerie"],
     href: "#pc-builds",
     meta: "Bilder",
+  },
+  {
+    title: "Minecraft Gilde",
+    summary:
+      "Von 2024 bis 2026 habe ich den Minecraft-Server unserer Gaming Gilde geführt, die früher Anti Corona Kartell hieß. In unsere gemeinsame Welt habe ich viel Zeit und Herzblut gesteckt. Beim Umstieg auf Folia konnte ich mich so richtig ins Tüfteln vertiefen. Am schönsten war für mich aber immer noch, danach selbst einzuloggen und zu sehen, wer von den anderen schon da war.",
+    tags: ["Minecraft", "Community", "Folia"],
+    meta: "Abgeschlossen",
   },
 ];
 
@@ -209,9 +207,9 @@ export const interests: InterestCard[] = [
   {
     title: "Minecraft & Community",
     summary:
-      "Mich interessiert, wie aus einem Server eine angenehme Gemeinschaft wird: klare Regeln, verlässliche Technik, ein guter Ton miteinander und gelegentlich Ideen, die wieder etwas Bewegung in den Alltag bringen.",
-    chips: ["Vanilla SMP", "Server & Website", "Herzensprojekt"],
-    icon: "pickaxe",
+      "Ich habe unseren Minecraft-Server „Minecraft Gilde“ mit viel Herzblut betreut. Beim Wechsel auf Folia war mir vor allem wichtig, dass wir auch dann flüssig spielen konnten, wenn auf dem Server viel los war. Ich habe immer wieder über die riesigen Farmen und prächtigen Schlösser gestaunt, die manche Spieler gebaut haben. Und während unsere Siedlungen Stück für Stück zusammenwuchsen, sind wir uns auch als Gilde nähergekommen.",
+    chips: ["Vanilla SMP", "Community", "Herzensprojekt"],
+    icon: "brand-minecraft",
   },
   {
     title: "Computer",

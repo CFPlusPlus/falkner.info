@@ -11,7 +11,6 @@ import { initGlobalUI } from "./reveal";
 import { initScrollProgress } from "./scrollProgress";
 import { initNavbar } from "./navbar";
 import { initLightboxes } from "./lightbox";
-import { initMinecraftStatus } from "./minecraftStatus";
 import { initBackButton } from "./backButton";
 import { initRequestedPath } from "./requestedPath";
 
@@ -20,7 +19,6 @@ function init(): void {
   initScrollProgress();
   initNavbar();
   initLightboxes();
-  initMinecraftStatus();
   initBackButton();
   initRequestedPath();
 }

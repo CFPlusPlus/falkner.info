@@ -9,10 +9,9 @@ import type { Project } from "../../lib/site";
 type Props = {
   spotlightProject: Project;
   projects: Project[];
-  serverAddress: string;
 };
 
-const { spotlightProject, projects, serverAddress } = Astro.props;
+const { spotlightProject, projects } = Astro.props;
 ---
 
 <Section
@@ -23,10 +22,7 @@ const { spotlightProject, projects, serverAddress } = Astro.props;
 >
   <div class="space-y-10">
     <div class="reveal">
-      <ProjectSpotlight
-        project={spotlightProject}
-        serverAddress={serverAddress}
-      />
+      <ProjectSpotlight project={spotlightProject} />
     </div>
 
     <div class="reveal" style="--reveal-delay: 80ms">
