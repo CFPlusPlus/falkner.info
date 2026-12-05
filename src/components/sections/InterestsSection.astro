@@ -35,7 +35,9 @@ const { interests } = Astro.props;
             {it.title}
           </h3>
         </div>
-        <p class="mt-4 text-sm leading-relaxed text-muted md:grow">{it.summary}</p>
+        <p class="mt-4 text-sm leading-relaxed text-muted md:grow">
+          {it.summary}
+        </p>
         <div class="mt-4 flex flex-wrap gap-2">
           {it.chips.map((c) => (
             <Chip>{c}</Chip>
