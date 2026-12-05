@@ -1,7 +1,6 @@
 ---
 import Button from "./Button.astro";
 import Card from "./Card.astro";
-import Chip from "./Chip.astro";
 import type { Project } from "../lib/site";
 
 type Props = { project: Project };
@@ -26,57 +25,44 @@ const guildAccent = project.accent === "gaming-gilde";
     ]}
   ></div>
   <div class="relative p-6 sm:p-8">
-    <div class="grid gap-8 sm:grid-cols-[1.4fr_0.6fr]">
-      <div>
-        <div class="meta">Aktuell</div>
-        <h3 class="mt-2 text-2xl sm:text-3xl font-[var(--w-title)] tracking-tight">
-          {project.title}
-        </h3>
-        <p class="mt-4 text-base leading-relaxed text-muted max-w-2xl">
-          {project.summary}
-        </p>
-
-        <div class="mt-6 flex flex-wrap gap-2">
-          {project.tags.map((t) => (
-            <Chip>{t}</Chip>
-          ))}
-        </div>
-      </div>
-
-      <div class="sm:pl-6 sm:border-l sm:border-border/70">
-        <div class="meta">Kurzinfo</div>
-        <div class="mt-3 space-y-3 text-sm text-muted">
-          <div>
-            <div class="meta">Art</div>
-            <div class="mt-1 text-text">{project.meta || "—"}</div>
-          </div>
-          <div>
-            <div class="meta">Status</div>
-            <div class="mt-1 text-text">Aktiv</div>
-          </div>
-        </div>
-
-        {project.href || project.discordHref ? (
-          <div class="mt-6 flex flex-wrap items-center gap-2">
-            {project.href && (
-              <Button href={project.href} target="_blank" variant="primary">
-                Zur {project.title}
-                <span aria-hidden="true">→</span>
-              </Button>
-            )}
-            {project.discordHref && (
-              <Button
-                href={project.discordHref}
-                target="_blank"
-                variant="ghost"
-              >
-                Zum Discord
-                <span aria-hidden="true">↗</span>
-              </Button>
-            )}
-          </div>
-        ) : null}
-      </div>
+    <div class="flex items-center gap-3">
+      {guildAccent && (
+        <img
+          src="/images/gaming-gilde-logo-weiss.svg"
+          alt=""
+          width="48"
+          height="40"
+          class="h-auto w-10 shrink-0 sm:w-12"
+        />
+      )}
+      <h3 class="text-2xl sm:text-3xl font-[var(--w-title)] tracking-tight">
+        {project.title}
+      </h3>
     </div>
+    <p class="mt-4 text-base leading-relaxed text-muted max-w-2xl">
+      {project.summary}
+    </p>
+
+    {(project.href || project.discordHref) && (
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+        {project.href && (
+          <Button href={project.href} target="_blank" variant="primary">
+            {guildAccent ? "Gilden-Website besuchen" : `Zur ${project.title}`}
+            <span aria-hidden="true">→</span>
+          </Button>
+        )}
+        {project.discordHref && (
+          <a
+            href={project.discordHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 py-2 text-sm font-medium text-muted transition-colors hover:text-text"
+          >
+            Zum Discord
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    )}
   </div>
 </Card>

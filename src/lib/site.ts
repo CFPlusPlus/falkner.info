@@ -93,11 +93,10 @@ export const spotlightProject: Project = {
   title: "Gaming Gilde",
   accent: "gaming-gilde",
   summary:
-    "Kennengelernt haben wir uns beim Spielen. Inzwischen sind wir ein Freundeskreis. Was ich an unseren Abenden mag, sind die Gespräche zwischen zwei Runden und die Momente, in denen wir vor lauter Lachen kaum zum Weiterspielen kommen.",
+    "Wir haben uns beim Spielen kennengelernt. Inzwischen sind wir Freunde. Am liebsten mag ich die Gespräche zwischen zwei Runden – vor allem, wenn wir so lachen müssen, dass wir kaum weiterspielen können. Wenn du Lust hast, schau gern bei uns vorbei.",
   tags: ["Community", "Gaming"],
   href: "https://www.gaming-gilde.org",
   discordHref: "https://discord.gaming-gilde.org/",
-  meta: "Freunde & Community",
 };
 
 export const projects: Project[] = [
