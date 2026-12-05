@@ -115,7 +115,7 @@ export const projects: Project[] = [
   {
     title: "Minecraft Gilde",
     summary:
-      "Von 2024 bis 2026 habe ich unseren Minecraft-Server mit viel Herzblut geführt. An manchen Abenden war ich mit der Community im Spiel, an anderen habe ich hinter den Kulissen getüftelt – etwa beim Wechsel auf die Serversoftware Folia.",
+      "Von 2024 bis 2026 habe ich den Minecraft-Server unserer Gaming Gilde geführt, die früher Anti Corona Kartell hieß. In unsere gemeinsame Welt habe ich viel Zeit und Herzblut gesteckt. Beim Umstieg auf Folia konnte ich mich so richtig ins Tüfteln vertiefen. Am schönsten war für mich aber immer noch, danach selbst einzuloggen und zu sehen, wer von den anderen schon da war.",
     tags: ["Minecraft", "Community", "Folia"],
     meta: "Abgeschlossen",
   },
