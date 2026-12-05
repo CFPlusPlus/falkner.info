@@ -24,7 +24,7 @@ const { interests } = Astro.props;
       <Card
         as="article"
         variant="softBlur"
-        class="reveal p-6"
+        class="reveal p-6 md:flex md:flex-col"
         style={`--reveal-delay: ${Math.min(i * 70, 210)}ms`}
       >
         <div class="flex items-center gap-3">
@@ -35,7 +35,7 @@ const { interests } = Astro.props;
             {it.title}
           </h3>
         </div>
-        <p class="mt-4 text-sm leading-relaxed text-muted">{it.summary}</p>
+        <p class="mt-4 text-sm leading-relaxed text-muted md:grow">{it.summary}</p>
         <div class="mt-4 flex flex-wrap gap-2">
           {it.chips.map((c) => (
             <Chip>{c}</Chip>

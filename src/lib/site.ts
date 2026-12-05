@@ -207,7 +207,7 @@ export const interests: InterestCard[] = [
   {
     title: "Minecraft & Community",
     summary:
-      "Mich fasziniert bis heute, wie aus einer gemeinsamen Minecraft-Welt eine Gemeinschaft wird. Auf unserem Gildenserver habe ich erlebt, wie viel ein guter Ton, verlässliche Technik und Leute ausmachen, die ihre Ideen miteinander teilen.",
+      "Ich habe unseren Minecraft-Server „Minecraft Gilde“ mit viel Herzblut betreut. Beim Wechsel auf Folia war mir vor allem wichtig, dass wir auch dann flüssig spielen konnten, wenn auf dem Server viel los war. Ich habe immer wieder über die riesigen Farmen und prächtigen Schlösser gestaunt, die manche Spieler gebaut haben. Und während unsere Siedlungen Stück für Stück zusammenwuchsen, sind wir uns auch als Gilde nähergekommen.",
     chips: ["Vanilla SMP", "Community", "Herzensprojekt"],
     icon: "brand-minecraft",
   },
