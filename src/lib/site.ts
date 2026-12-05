@@ -204,6 +204,13 @@ export type InterestCard = {
 
 export const interests: InterestCard[] = [
   {
+    title: "Minecraft & Community",
+    summary:
+      "Mich fasziniert bis heute, wie aus einer gemeinsamen Minecraft-Welt eine Gemeinschaft wird. Auf unserem Gildenserver habe ich erlebt, wie viel ein guter Ton, verlässliche Technik und Leute ausmachen, die ihre Ideen miteinander teilen.",
+    chips: ["Vanilla SMP", "Community", "Herzensprojekt"],
+    icon: "brand-minecraft",
+  },
+  {
     title: "Computer",
     summary:
       "PC-Systeme faszinieren mich, weil am Ende viele kleine Entscheidungen zusammenpassen müssen: Gehäuse, Kühlung, Lautstärke, Leistung und manchmal auch die Fehlersuche, wenn etwas nicht direkt funktioniert. Genau dieses Tüfteln macht für mich den Reiz aus.",
