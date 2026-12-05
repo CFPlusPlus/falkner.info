@@ -84,6 +84,7 @@ export type Project = {
   summary: string;
   tags: string[];
   href?: string;
+  discordHref?: string;
   meta?: string;
 };
 
@@ -93,6 +94,7 @@ export const spotlightProject: Project = {
     "Kennengelernt haben wir uns beim Spielen. Inzwischen sind wir ein Freundeskreis. Was ich an unseren Abenden mag, sind die Gespräche zwischen zwei Runden und die Momente, in denen wir vor lauter Lachen kaum zum Weiterspielen kommen.",
   tags: ["Community", "Gaming"],
   href: "https://www.gaming-gilde.org",
+  discordHref: "https://discord.gaming-gilde.org/",
   meta: "Freunde & Community",
 };
 

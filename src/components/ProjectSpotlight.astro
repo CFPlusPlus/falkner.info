@@ -43,17 +43,24 @@ const { project } = Astro.props as Props;
           </div>
         </div>
 
-        {project.href ? (
-          <div class="mt-6">
-            <Button
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-            >
-              Zur {project.title}
-              <span aria-hidden="true">→</span>
-            </Button>
+        {project.href || project.discordHref ? (
+          <div class="mt-6 flex flex-wrap items-center gap-2">
+            {project.href && (
+              <Button href={project.href} target="_blank" variant="primary">
+                Zur {project.title}
+                <span aria-hidden="true">→</span>
+              </Button>
+            )}
+            {project.discordHref && (
+              <Button
+                href={project.discordHref}
+                target="_blank"
+                variant="ghost"
+              >
+                Zum Discord
+                <span aria-hidden="true">↗</span>
+              </Button>
+            )}
           </div>
         ) : null}
       </div>
