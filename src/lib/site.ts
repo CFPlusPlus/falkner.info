@@ -93,7 +93,7 @@ export const spotlightProject: Project = {
   title: "Gaming Gilde",
   accent: "gaming-gilde",
   summary:
-    "Wir haben uns beim Spielen kennengelernt. Inzwischen sind wir Freunde. Am liebsten mag ich die Gespräche zwischen zwei Runden – vor allem, wenn wir so lachen müssen, dass wir kaum weiterspielen können. Wenn du Lust hast, schau gern bei uns vorbei.",
+    "Während der Pandemie gehörten unsere Runden Age of Empires II für mich einfach dazu. Die Leute, mit denen ich damals abends gespielt habe, sind heute meine Freunde. Einmal haben wir sogar einen ganzen Kinosaal gemietet, um zusammen Xbox zu spielen. 2026 haben wir mit der Minecraft Gilde die heutige Gaming Gilde gegründet. Wenn du uns kennenlernen magst, sag gern im Discord Hallo.",
   tags: ["Community", "Gaming"],
   href: "https://www.gaming-gilde.org",
   discordHref: "https://discord.gaming-gilde.org/",
