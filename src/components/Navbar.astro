@@ -24,11 +24,11 @@ const logoSrcSet = [28, 56, 84]
   .join(", ");
 ---
 
-<header id="siteHeader" class="sticky top-0 z-50">
+<header id="siteHeader" class="sticky top-0 z-50 max-md:noscript:static">
   <!-- Der Dialog umfasst auch den Menübutton zum Schließen. -->
   <div id="mobileMenuDialog">
     <div class="relative border-b border-border/70 bg-bg/55 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/40">
-      <div class="mx-auto max-w-6xl px-5 py-4 flex items-center justify-between gap-4">
+      <div class="mx-auto max-w-6xl px-5 py-4 flex items-center justify-between gap-4 max-md:noscript:flex-wrap">
         <a href={homeHref} class="flex min-w-0 items-center gap-3 group">
           <img
             src={logoSrc}
@@ -47,8 +47,11 @@ const logoSrcSet = [28, 56, 84]
           </div>
         </a>
 
-        <!-- Desktop-Navigation -->
-        <nav class="hidden md:flex items-center gap-1" aria-label="Navigation">
+        <!-- Ohne JavaScript sind die Abschnittslinks auch mobil direkt erreichbar. -->
+        <nav
+          class="hidden md:flex noscript:flex max-md:noscript:flex-wrap items-center gap-1"
+          aria-label="Navigation"
+        >
           {links.map((l) => (
             <a
               href={l.href}
@@ -66,7 +69,7 @@ const logoSrcSet = [28, 56, 84]
         <button
           type="button"
           id="menuBtn"
-          class="menu-toggle md:hidden relative z-[70] inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border/70 bg-surface/60 text-text hover:bg-surface/80 transition"
+          class="menu-toggle md:hidden noscript:hidden relative z-[70] inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border/70 bg-surface/60 text-text hover:bg-surface/80 transition"
           aria-label="Menü öffnen"
           aria-expanded="false"
           aria-controls="mobileMenu"
@@ -100,7 +103,7 @@ const logoSrcSet = [28, 56, 84]
         id="menuOverlay"
         class="absolute inset-0 bg-bg/60 backdrop-blur-2xl"
       ></div>
-      <div class="absolute right-0 top-0 h-full w-full max-w-md border-l border-border/70 bg-bg/80 backdrop-blur-2xl">
+      <div class="absolute right-0 top-0 h-full w-full max-w-md overflow-y-auto overscroll-contain border-l border-border/70 bg-bg/80 backdrop-blur-2xl">
         <div class="p-5">
           <div class="flex items-center justify-between">
             <div id="mobileMenuTitle" class="meta">
@@ -114,6 +117,7 @@ const logoSrcSet = [28, 56, 84]
                 href={l.href}
                 class="block rounded-md px-3 py-3 text-base text-text border border-transparent hover:border-border/70 hover:bg-surface/50 transition"
                 data-mobile-link
+                data-target={l.targetId || ""}
               >
                 <span class="font-[var(--w-title)]">{l.label}</span>
                 <span class="block mt-1 text-sm text-muted">{l.href}</span>
