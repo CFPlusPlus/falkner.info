@@ -70,21 +70,20 @@ const humanizePathSegment = (path: string) => {
   return words.map((w) => (w ? w[0].toUpperCase() + w.slice(1) : "")).join(" ");
 };
 
-const breadcrumbItems = canonicalPath.startsWith("/404")
-  ? null
-  : [
-      { name: "Startseite", url: siteUrl },
-      ...(canonicalPath === "/"
-        ? []
-        : [{ name: humanizePathSegment(canonicalPath), url: canonicalUrl }]),
-    ];
+const breadcrumbItems =
+  canonicalPath === "/" || canonicalPath.startsWith("/404")
+    ? null
+    : [
+        { name: "Startseite", url: siteUrl },
+        { name: humanizePathSegment(canonicalPath), url: canonicalUrl },
+      ];
 
 // JSON-LD: Basis-Schemas (WebSite + Person) und pro Seite ein WebPage-Schema
 const baseSchemas = [
   buildWebSiteJsonLd({
     url: siteUrl,
     name: site.title,
-    description,
+    description: site.description,
     // Optional: Hilft Google beim "Site Name" (wenn dein Title sehr lang ist)
     alternateName: site.domain,
   }),

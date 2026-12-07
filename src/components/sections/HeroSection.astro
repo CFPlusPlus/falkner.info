@@ -17,6 +17,10 @@ type Props = {
 };
 
 const { socialLinks } = Astro.props;
+
+// Nach Abzug von Seitenabständen und Spaltenlücke bleiben rechts 0,85 von 2 fr.
+const profileSizes =
+  "(min-width: 64rem) min(420px, calc((100vw - 5rem) * 0.425)), min(420px, calc(100vw - 2.5rem))";
 ---
 
 <section id="top" class="pt-12 pb-10 sm:pt-16 overflow-x-hidden">
@@ -94,7 +98,7 @@ const { socialLinks } = Astro.props;
             src={profileImage}
             alt="Profilfoto von Christian Falkner"
             widths={[320, 420, 640, 840]}
-            sizes="(min-width: 1024px) 420px, 100vw"
+            sizes={profileSizes}
             priority
             class="relative w-full max-w-[420px] rounded-[var(--r-card)] border border-border/70 shadow-soft"
           />

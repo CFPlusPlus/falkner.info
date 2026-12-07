@@ -256,6 +256,118 @@ test("404 zeigt nur den angefragten Pfad sicher als Text", async ({ page }) => {
   await expectNoOverflow(page);
 });
 
+const siteDescription =
+  "Persönliche Seite von Christian Falkner mit Projekten, Links und Einblicken in Technik, Gaming, Community und Dinge, die gerade wichtig sind.";
+
+for (const { file, description, breadcrumb } of [
+  { file: "index.html", description: siteDescription },
+  {
+    file: "impressum/index.html",
+    description: "Impressum / Anbieterkennzeichnung",
+    breadcrumb: { name: "Impressum", path: "impressum/" },
+  },
+  {
+    file: "datenschutz/index.html",
+    description: "Datenschutzerklärung für falkner.info",
+    breadcrumb: { name: "Datenschutz", path: "datenschutz/" },
+  },
+  {
+    file: "404.html",
+    description:
+      "Diese Seite existiert (leider) nicht. Zurück zur Startseite oder direkt zu den wichtigsten Bereichen.",
+  },
+]) {
+  test(`${file}: Beschreibungen und Breadcrumbs im Produktionsbuild`, async ({
+    page,
+  }) => {
+    const html = await readFile(`dist/${file}`, "utf8");
+    const { descriptions, website, webpage, breadcrumbs, robots } =
+      await page.evaluate((html) => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const graphs = [
+          ...doc.querySelectorAll('script[type="application/ld+json"]'),
+        ];
+        const nodes = graphs.flatMap(
+          (script) => JSON.parse(script.textContent!)["@graph"],
+        );
+        return {
+          descriptions: [
+            ...doc.querySelectorAll<HTMLMetaElement>(
+              'meta[name="description"]',
+            ),
+          ].map((meta) => meta.content),
+          website: nodes.filter((node) => node["@type"] === "WebSite"),
+          webpage: nodes.filter((node) => node["@type"] === "WebPage"),
+          breadcrumbs: nodes.filter(
+            (node) => node["@type"] === "BreadcrumbList",
+          ),
+          robots: doc.querySelector<HTMLMetaElement>('meta[name="robots"]')
+            ?.content,
+        };
+      }, html);
+
+    expect(descriptions).toEqual([description]);
+    expect(website).toHaveLength(1);
+    expect(website[0].description).toBe(siteDescription);
+    expect(webpage).toHaveLength(1);
+    expect(webpage[0].description).toBe(description);
+    if (breadcrumb) {
+      const base = "https://falkner.info/";
+      const url = base + breadcrumb.path;
+      const id = `${url}#breadcrumb`;
+      expect(webpage[0].breadcrumb).toEqual({ "@id": id });
+      expect(breadcrumbs).toEqual([
+        {
+          "@id": id,
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Startseite",
+              item: base,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: breadcrumb.name,
+              item: url,
+            },
+          ],
+        },
+      ]);
+    } else {
+      expect(webpage[0]).not.toHaveProperty("breadcrumb");
+      expect(breadcrumbs).toHaveLength(0);
+    }
+    if (file === "404.html") {
+      expect(robots?.split(",").map((value) => value.trim())).toContain(
+        "noindex",
+      );
+    }
+  });
+}
+
+test.describe("Profilbild bei 768 px und DPR 1", () => {
+  test.use({ viewport: { width: 768, height: 900 }, deviceScaleFactor: 1 });
+
+  test("Chromium lädt die 420 Pixel breite Variante", async ({ page }) => {
+    await page.goto("/");
+    const profile = page.getByRole("img", {
+      name: "Profilfoto von Christian Falkner",
+    });
+    const width = await profile.evaluate(async (img: HTMLImageElement) => {
+      await img.decode();
+      const response = await fetch(img.currentSrc);
+      const bitmap = await createImageBitmap(await response.blob());
+      const width = bitmap.width;
+      bitmap.close();
+      return width;
+    });
+    expect(width).toBe(420);
+  });
+});
+
 test("Aktive Navigation hat Keyframes und respektiert reduzierte Bewegung", async ({
   page,
 }) => {
