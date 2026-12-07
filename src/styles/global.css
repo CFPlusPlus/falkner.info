@@ -159,6 +159,13 @@ a {
       hsl(var(--focus-ring) / var(--focus-alpha));
 }
 
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: var(--focus-width) solid Highlight;
+    outline-offset: var(--focus-offset);
+  }
+}
+
 @layer utilities {
   /* Standard-Link: Gelb/Orange, sauberer Underline-Rhythmus */
   .u-link {

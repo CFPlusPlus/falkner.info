@@ -165,36 +165,35 @@ export function initNavbar(): void {
 
   // --- Aktiven Abschnitt markieren (IntersectionObserver) ---
   const links = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"),
+    dialog.querySelectorAll<HTMLAnchorElement>("a[data-target]"),
   );
-  const sections = links
-    .map((a) => a.getAttribute("data-target"))
-    .filter(Boolean)
+  const sections = Array.from(new Set(links.map((a) => a.dataset.target)))
     .map((id) => (id ? document.getElementById(id) : null))
     .filter((el): el is HTMLElement => Boolean(el));
 
   if (!("IntersectionObserver" in window) || !sections.length) return;
 
-  const setActive = (id: string) => {
+  const setActive = (id: string | undefined) => {
     links.forEach((a) => {
       const match = a.getAttribute("data-target") === id;
       a.setAttribute("data-active", match ? "true" : "false");
-      if (match) a.setAttribute("aria-current", "page");
+      if (match) a.setAttribute("aria-current", "location");
       else a.removeAttribute("aria-current");
     });
   };
 
+  // Ein Callback enthält nur Änderungen, nicht alle noch sichtbaren Abschnitte.
+  const visible = new Map<Element, IntersectionObserverEntry>();
   const obs = new IntersectionObserver(
     (entries) => {
-      // Die sichtbarste Sektion gewinnt
-      const visible = entries
-        .filter((e) => e.isIntersecting)
-        .sort(
-          (a, b) => (b.intersectionRatio || 0) - (a.intersectionRatio || 0),
-        );
-
-      const id = (visible[0]?.target as HTMLElement | undefined)?.id;
-      if (id) setActive(id);
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.set(entry.target, entry);
+        else visible.delete(entry.target);
+      }
+      const [current] = [...visible.values()].sort(
+        (a, b) => b.intersectionRatio - a.intersectionRatio,
+      );
+      setActive(current?.target.id);
     },
     {
       root: null,
